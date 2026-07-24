@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "jadventure": {
+      "type": "http",
+      "url": "https://jadventure-prototype.vercel.app/mcp",
+      "scopes": [
+        "jadventure:query"
+      ],
+      "oauth_resource": "https://jadventure-prototype.vercel.app/mcp"
+    }
+  }
+}
