@@ -1,14 +1,14 @@
 {
-  "name": "jadventure",
+  "name": "ai-native-toolkit",
   "interface": {
-    "displayName": "Jadventure"
+    "displayName": "AI Native Toolkit"
   },
   "plugins": [
     {
-      "name": "jadventure",
+      "name": "ai-native-toolkit",
       "source": {
         "source": "local",
-        "path": "./plugins/jadventure"
+        "path": "./plugins/ai-native-toolkit"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,12 +1,12 @@
 ---
-name: query-jadventure-data
-description: Use when the user wants to discover, calculate, compare, explain, or verify information published in their private Jadventure environment. Use for Jadventure tables, extracted document data, metrics, and source evidence. Do not use for unrelated local files, source code, web research, or data in another named service.
+name: query-ai-native-toolkit-data
+description: Use when the user wants to discover, calculate, compare, explain, or verify information published in their private AI Native Toolkit environment. Use for AI Native Toolkit tables, extracted document data, metrics, and source evidence. Do not use for unrelated local files, source code, web research, or data in another named service.
 ---
 
-# Query Jadventure data
+# Query AI Native Toolkit data
 
-Use the Jadventure MCP as the source of truth for information published in the
-user's current Jadventure environment. The tools are read-only.
+Use the AI Native Toolkit MCP as the source of truth for information published in the
+user's current AI Native Toolkit environment. The tools are read-only.
 
 ## Establish the available information
 
@@ -25,7 +25,7 @@ user's current Jadventure environment. The tools are read-only.
   joins, and other claims about the full published population.
 - Use `get_source` when the answer needs support from an original document.
 - Follow declared relationships when joining tables. Do not infer a join from
-  similar names or values when Jadventure does not publish the relationship.
+  similar names or values when AI Native Toolkit does not publish the relationship.
 
 ## Interpret conservatively
 

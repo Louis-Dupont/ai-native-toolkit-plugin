@@ -1,0 +1,15 @@
+interface:
+  display_name: "Query AI Native Toolkit data"
+  short_description: "Analyze private AI Native Toolkit information"
+  default_prompt: "Analyze the relevant information in my AI Native Toolkit environment."
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ai-native-toolkit"
+      description: "Read-only access to the user's private AI Native Toolkit environment"
+      transport: "streamable_http"
+      url: "https://ai-native-toolkit.vercel.app/mcp"

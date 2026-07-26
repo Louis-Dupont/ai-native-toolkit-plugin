@@ -1,0 +1,40 @@
+{
+  "name": "ai-native-toolkit",
+  "version": "0.1.1",
+  "description": "Query and review the private information published in a AI Native Toolkit environment.",
+  "author": {
+    "name": "AI Native Toolkit",
+    "url": "https://ai-native-toolkit.vercel.app"
+  },
+  "homepage": "https://ai-native-toolkit.vercel.app",
+  "repository": "https://github.com/Louis-Dupont/ai-native-toolkit-plugin",
+  "keywords": [
+    "data",
+    "documents",
+    "analytics",
+    "evidence"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI Native Toolkit",
+    "shortDescription": "Query your private information",
+    "longDescription": "Discover, analyze, and trace the structured information and source documents published in your private AI Native Toolkit environment.",
+    "developerName": "AI Native Toolkit",
+    "category": "Productivity",
+    "capabilities": [
+      "Discover published information",
+      "Run read-only analysis",
+      "Retrieve source evidence"
+    ],
+    "websiteURL": "https://ai-native-toolkit.vercel.app",
+    "privacyPolicyURL": "https://ai-native-toolkit.vercel.app/privacy",
+    "termsOfServiceURL": "https://ai-native-toolkit.vercel.app/terms",
+    "defaultPrompt": [
+      "What information is available in my AI Native Toolkit environment?",
+      "Analyze the relevant records in AI Native Toolkit and explain the result.",
+      "Find the source documents that support this result."
+    ],
+    "brandColor": "#8A5A00"
+  },
+  "mcpServers": "./.mcp.json"
+}
