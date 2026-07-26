@@ -10,6 +10,10 @@ your Jadventure environment. It bundles:
 The plugin contains no customer credentials. Access is granted through
 Jadventure's sign-in flow and can be revoked independently of the plugin.
 
+The MCP server is the single authority for OAuth resource discovery. It
+publishes protected-resource metadata and an OAuth challenge; the plugin does
+not override that resource locally.
+
 ## Install
 
 You need Codex desktop or Codex CLI and an email address approved for a
