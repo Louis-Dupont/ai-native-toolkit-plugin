@@ -1,7 +1,7 @@
 {
   "name": "ai-native-toolkit",
-  "version": "0.1.1",
-  "description": "Query and review the private information published in a AI Native Toolkit environment.",
+  "version": "0.1.2",
+  "description": "Query and review private information published in AI Native Toolkit projects.",
   "author": {
     "name": "AI Native Toolkit",
     "url": "https://ai-native-toolkit.vercel.app"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "AI Native Toolkit",
     "shortDescription": "Query your private information",
-    "longDescription": "Discover, analyze, and trace the structured information and source documents published in your private AI Native Toolkit environment.",
+    "longDescription": "Discover, analyze, and trace structured information and source documents published in your independent AI Native Toolkit projects.",
     "developerName": "AI Native Toolkit",
     "category": "Productivity",
     "capabilities": [
@@ -30,7 +30,7 @@
     "privacyPolicyURL": "https://ai-native-toolkit.vercel.app/privacy",
     "termsOfServiceURL": "https://ai-native-toolkit.vercel.app/terms",
     "defaultPrompt": [
-      "What information is available in my AI Native Toolkit environment?",
+      "List my AI Native Toolkit projects, then show what is available in the project I choose.",
       "Analyze the relevant records in AI Native Toolkit and explain the result.",
       "Find the source documents that support this result."
     ],

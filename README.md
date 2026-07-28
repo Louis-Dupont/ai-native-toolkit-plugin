@@ -1,7 +1,7 @@
 # AI Native Toolkit for Codex
 
-The AI Native Toolkit plugin lets Codex query the private information published in
-your AI Native Toolkit environment. It bundles:
+The AI Native Toolkit plugin lets Codex query the private information published
+in your independent AI Native Toolkit projects. It bundles:
 
 - the read-only AI Native Toolkit MCP connection;
 - instructions that help Codex query complete datasets and trace results back
@@ -16,8 +16,8 @@ not override that resource locally.
 
 ## Install
 
-You need Codex desktop or Codex CLI and an email address approved for a
-AI Native Toolkit environment.
+You need Codex desktop or Codex CLI and an approved AI Native Toolkit account
+with access to at least one project.
 
 ```sh
 codex plugin marketplace add Louis-Dupont/ai-native-toolkit-plugin
@@ -29,10 +29,15 @@ sign in with your approved account, and accept the requested read-only access.
 
 Then ask a normal question, for example:
 
-> What information is available in my AI Native Toolkit environment?
+> List my AI Native Toolkit projects, then tell me what information is
+> available in the project I choose.
 
 You do not need to mention MCP, SQL, or tool names. To select the plugin
 explicitly, type `@AI Native Toolkit` in the prompt.
+
+The OAuth connection signs in to your account once. Codex chooses one project
+explicitly for each operation; it does not inherit the project currently open
+on the website and does not combine projects in one tool call.
 
 ## Update
 

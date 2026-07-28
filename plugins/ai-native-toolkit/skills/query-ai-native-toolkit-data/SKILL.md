@@ -1,20 +1,25 @@
 ---
 name: query-ai-native-toolkit-data
-description: Use when the user wants to discover, calculate, compare, explain, or verify information published in their private AI Native Toolkit environment. Use for AI Native Toolkit tables, extracted document data, metrics, and source evidence. Do not use for unrelated local files, source code, web research, or data in another named service.
+description: Use when the user wants to discover, calculate, compare, explain, or verify information published in their private AI Native Toolkit projects. Use for AI Native Toolkit tables, extracted document data, metrics, and source evidence. Do not use for unrelated local files, source code, web research, or data in another named service.
 ---
 
 # Query AI Native Toolkit data
 
-Use the AI Native Toolkit MCP as the source of truth for information published in the
-user's current AI Native Toolkit environment. The tools are read-only.
+Use the AI Native Toolkit MCP as the source of truth for information published
+in the user's AI Native Toolkit projects. The tools are read-only.
 
 ## Establish the available information
 
-1. Call `list_tables` before answering a data question.
-2. Call `describe_table` for each table relevant to the question.
-3. Check readiness, row counts, field types, relationships, lineage, origin,
+1. Call `list_projects`. Select exactly one relevant project and retain its
+   immutable `project_id`. If the intended project is ambiguous, ask the user.
+2. Pass that same explicit `project_id` to every data, evidence, and export tool
+   used for the request. Never infer a project from website state and never
+   combine projects in one tool call.
+3. Call `list_tables` before answering a data question.
+4. Call `describe_table` for each table relevant to the question.
+5. Check readiness, row counts, field types, relationships, lineage, origin,
    and truncation before drawing conclusions.
-4. If the environment is updating or the relevant information is incomplete,
+6. If the project is updating or the relevant information is incomplete,
    explain the limitation instead of presenting a partial result as complete.
 
 ## Choose the right evidence
