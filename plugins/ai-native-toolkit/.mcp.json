@@ -2,10 +2,7 @@
   "mcpServers": {
     "ai-native-toolkit": {
       "type": "http",
-      "url": "https://ai-native-toolkit.vercel.app/mcp",
-      "scopes": [
-        "ai-native-toolkit:query"
-      ]
+      "url": "https://ai-native-toolkit.vercel.app/mcp"
     }
   }
 }

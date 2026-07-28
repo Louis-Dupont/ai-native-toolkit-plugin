@@ -1,0 +1,16 @@
+{
+  "name": "ai-native-toolkit",
+  "owner": {
+    "name": "AI Native Toolkit"
+  },
+  "metadata": {
+    "description": "Query private AI Native Toolkit projects from Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "ai-native-toolkit",
+      "source": "./plugins/ai-native-toolkit",
+      "description": "Query and review private information published in AI Native Toolkit projects."
+    }
+  ]
+}

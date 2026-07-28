@@ -1,0 +1,52 @@
+name: Validate plugin
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "20"
+
+      - name: Validate shared release invariants
+        run: python3 scripts/validate_release.py
+
+      - name: Install supported client CLIs
+        run: npm install --global @anthropic-ai/claude-code@2.1.220 @openai/codex@0.145.0
+
+      - name: Validate Claude Code manifests
+        run: |
+          claude plugin validate .
+          claude plugin validate plugins/ai-native-toolkit
+
+      - name: Smoke-test isolated installations
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          codex_home="$(mktemp -d)"
+          CODEX_HOME="$codex_home" codex plugin marketplace add "$PWD"
+          CODEX_HOME="$codex_home" codex plugin add ai-native-toolkit@ai-native-toolkit
+          CODEX_HOME="$codex_home" codex plugin list
+
+          claude_config="$(mktemp -d)"
+          CLAUDE_CONFIG_DIR="$claude_config" claude plugin marketplace add "$PWD"
+          CLAUDE_CONFIG_DIR="$claude_config" claude plugin install \
+            ai-native-toolkit@ai-native-toolkit \
+            --scope user
+          CLAUDE_CONFIG_DIR="$claude_config" claude plugin list --json

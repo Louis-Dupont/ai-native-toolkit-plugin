@@ -1,6 +1,6 @@
 {
   "name": "ai-native-toolkit",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Query and review private information published in AI Native Toolkit projects.",
   "author": {
     "name": "AI Native Toolkit",
@@ -8,6 +8,7 @@
   },
   "homepage": "https://ai-native-toolkit.vercel.app",
   "repository": "https://github.com/Louis-Dupont/ai-native-toolkit-plugin",
+  "license": "MIT",
   "keywords": [
     "data",
     "documents",
