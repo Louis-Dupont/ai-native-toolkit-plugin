@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-native-toolkit": {
+      "type": "http",
+      "url": "https://ai-native-toolkit.vercel.app/mcp"
+    }
+  }
+}

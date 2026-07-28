@@ -44,14 +44,23 @@ Ask a normal question, for example:
 > List my AI Native Toolkit projects, then tell me what information is
 > available in the project I choose.
 
-The connection authenticates your account once. The plugin calls
+The connection authenticates your account once and uses standard OAuth refresh
+tokens to keep the connection active. The plugin calls
 `list_projects`, selects exactly one project, and passes its immutable
 `project_id` to every data, evidence, and export operation. It never inherits a
 project from the website and never combines projects in one operation.
 
-The MCP server is authoritative for OAuth resource and scope discovery. It
-publishes the exact protected resource and read-only query scope; the plugin
-does not duplicate or override that security policy.
+The MCP server remains authoritative for the protected resource and read-only
+query permission. Claude Code uses its native OAuth discovery and refresh
+behavior. The Codex package additionally declares the read-only query scope and
+the standard client-owned `offline_access` scope because current Codex releases
+do not add that refresh scope automatically.
+It also identifies AI Native Toolkit's hosted Client ID Metadata Document
+(CIMD), which Auth0 registers once as a public PKCE client. Every installation
+therefore reuses one domain-verified client identity instead of creating an
+Auth0 application per user. The HTTPS client ID and its metadata are public;
+no client secret is distributed. `offline_access` does not grant another AI
+Native Toolkit permission.
 
 ## Update
 
@@ -107,9 +116,9 @@ hosted service.
 
 ## Development
 
-The `skills/` directory and `.mcp.json` are shared by both clients. Platform
-manifests and marketplace catalogs remain separate so each client consumes its
-native format.
+The `skills/` directory is shared by both clients. Each platform manifest
+points to its own small MCP configuration so Codex and Claude Code can follow
+their native OAuth behavior without requiring user configuration.
 
 Validate a release with:
 

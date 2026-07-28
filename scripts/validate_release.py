@@ -15,6 +15,13 @@ PLUGIN_NAME = "ai-native-toolkit"
 PLUGIN_ROOT = ROOT / "plugins" / PLUGIN_NAME
 MCP_SERVER_NAME = "ai-native-toolkit"
 MCP_URL = "https://ai-native-toolkit.vercel.app/mcp"
+QUERY_SCOPE = "ai-native-toolkit:query"
+OFFLINE_ACCESS_SCOPE = "offline_access"
+CODEX_OAUTH_CLIENT_ID = (
+    "https://ai-native-toolkit.vercel.app/auth/codex-client-metadata.json"
+)
+CODEX_MCP_CONFIG = "./.mcp.codex.json"
+CLAUDE_MCP_CONFIG = "./.mcp.claude.json"
 SEMVER = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
@@ -96,21 +103,47 @@ def validate_manifests() -> None:
     for platform, manifest in (("Codex", codex), ("Claude Code", claude)):
         if manifest.get("skills") != "./skills/":
             fail(f"{platform} manifest must use the shared skills directory")
-        if manifest.get("mcpServers") != "./.mcp.json":
-            fail(f"{platform} manifest must use the shared MCP configuration")
+    if codex.get("mcpServers") != CODEX_MCP_CONFIG:
+        fail("Codex manifest must use the Codex-specific MCP configuration")
+    if claude.get("mcpServers") != CLAUDE_MCP_CONFIG:
+        fail("Claude Code manifest must use the Claude-specific MCP configuration")
 
 
 def validate_mcp() -> None:
-    config = load_json(PLUGIN_ROOT / ".mcp.json")
-    servers = config.get("mcpServers")
-    if not isinstance(servers, dict) or set(servers) != {MCP_SERVER_NAME}:
-        fail(f"MCP configuration must define only {MCP_SERVER_NAME!r}")
-    server = servers[MCP_SERVER_NAME]
-    if server != {"type": "http", "url": MCP_URL}:
+    codex = load_json(PLUGIN_ROOT / CODEX_MCP_CONFIG.removeprefix("./"))
+    claude = load_json(PLUGIN_ROOT / CLAUDE_MCP_CONFIG.removeprefix("./"))
+
+    for platform, config in (("Codex", codex), ("Claude Code", claude)):
+        servers = config.get("mcpServers")
+        if not isinstance(servers, dict) or set(servers) != {MCP_SERVER_NAME}:
+            fail(
+                f"{platform} MCP configuration must define only "
+                f"{MCP_SERVER_NAME!r}"
+            )
+
+    codex_server = codex["mcpServers"][MCP_SERVER_NAME]
+    expected_codex_server = {
+        "type": "http",
+        "url": MCP_URL,
+        "scopes": [QUERY_SCOPE, OFFLINE_ACCESS_SCOPE],
+        "oauth": {"clientId": CODEX_OAUTH_CLIENT_ID},
+    }
+    if codex_server != expected_codex_server:
         fail(
-            "shared MCP configuration must contain only the canonical HTTP endpoint; "
-            "OAuth resource and scopes are discovered from the server"
+            "Codex MCP configuration must request the query and client-owned "
+            "offline-access scopes through the registered public PKCE client; "
+            "the resource remains server-discovered"
         )
+
+    claude_server = claude["mcpServers"][MCP_SERVER_NAME]
+    if claude_server != {"type": "http", "url": MCP_URL}:
+        fail(
+            "Claude Code MCP configuration must contain only the canonical "
+            "HTTP endpoint so Claude can use native OAuth discovery and refresh"
+        )
+
+    if (PLUGIN_ROOT / ".mcp.json").exists():
+        fail("obsolete shared .mcp.json must not be present")
 
 
 def validate_skill() -> None:
